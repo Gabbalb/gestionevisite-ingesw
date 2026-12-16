@@ -1,0 +1,9 @@
+[ {
+  "username" : "Gabby",
+  "password" : "gabby",
+  "ruolo" : "CONFIGURATORE",
+  "codice" : null,
+  "primoAccesso" : false,
+  "attivo" : true,
+  "cancellatoIl" : null
+} ]

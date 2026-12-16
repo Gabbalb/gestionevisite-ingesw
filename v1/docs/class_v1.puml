@@ -1,0 +1,79 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "domain" {
+  class Utente {
+    - username : String
+    - password : String
+    - ruolo : Ruolo
+    - primoAccesso : boolean
+    - attivo : boolean
+  }
+  enum Ruolo {
+    CONFIGURATORE
+    SPECIALISTA
+    FRUITORE
+  }
+  class StatoSistema {
+    - step1Completato : boolean
+    - inizializzato : boolean
+  }
+  class Area <<record>> {
+    + nome : String
+    + comuni : List<String>
+  }
+  class TipoVisita <<record>> {
+    + nome : String
+    + durataMinuti : int
+  }
+  class Piano <<record>> {
+    + nome : String
+    + maxVisiteAnno : int
+  }
+  class Sede <<record>> {
+    + nome : String
+    + comune : String
+  }
+  class Iscritto {
+    - codice : String
+    - piano : String
+    - area : String
+    - visiteUsufruite : int
+    - attivo : boolean
+  }
+  class Specialista {
+    - codice : String
+    - tipoVisita : String
+    - area : String
+    - sedi : List<Sede>
+    - maxMinutiGiorno : int
+    - attivo : boolean
+  }
+  class Calendario {
+    + {static} isFeriale(LocalDate) : boolean
+    + {static} prossimiFeriali(LocalDate, int) : List<LocalDate>
+  }
+}
+
+package "persistence" {
+  interface ArchivioDati
+  class ArchivioJson
+  ArchivioJson ..|> ArchivioDati
+}
+
+package "service" {
+  class AuthService
+  class ConfigService
+  AuthService --> ArchivioDati
+  ConfigService --> ArchivioDati
+}
+
+package "cli" {
+  class CliApp
+  CliApp --> AuthService
+  CliApp --> ConfigService
+}
+
+Specialista "1" *-- "1..*" Sede
+Utente --> Ruolo
+@enduml

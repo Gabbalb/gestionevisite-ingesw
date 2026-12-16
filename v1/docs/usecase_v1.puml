@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor Configuratore
+
+rectangle "Sistema Visite V1" {
+  usecase "Login e cambio credenziali" as UC1
+  usecase "Configura Step 1 (Aree, Tipi, Piani)" as UC2
+  usecase "Configura Step 2 (Iscritti, Specialisti)" as UC3
+  usecase "Chiudi inizializzazione" as UC4
+  usecase "Gestisci iscritti, specialisti e sedi" as UC5
+  usecase "Visualizza dati" as UC6
+}
+
+Configuratore --> UC1
+Configuratore --> UC2
+Configuratore --> UC3
+Configuratore --> UC4
+Configuratore --> UC5
+Configuratore --> UC6
+@enduml
